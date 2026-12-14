@@ -87,6 +87,7 @@ p{font-size:16px;line-height:1.8;color:var(--mute);margin:0 0 14px}
     "body":"Thank you for reading all of this.",
     "small":"See you soon! ❤️"
   }
+  }
 }
 <script>
 var CFG=JSON.parse(document.getElementById("cfg").textContent),Q=[],ans={},pos=0;
@@ -105,7 +106,7 @@ function pick(e){var k=+e.currentTarget.getAttribute("data-i");ans[pos]=k;show(p
 function next(){if(pos>=Q.length-1)return seal();var n=Q[pos+1];if(n.first)sec(n.s,pos+1);else ask(pos+1)}
 function seal(){var f=CFG.finale;swap('<div class="eyebrow">'+H(f.eyebrow)+'</div><h1>'+H(f.title)+'</h1><div class="rule"></div><div class="seal" onclick="letter()">💌</div><div class="small">'+H(f.tap)+'</div>')}
 function typeMessage(L,after){var el=document.getElementById("l"),i=0;(function t(){el.innerHTML=esc(L.slice(0,i))+'<span class="cur"></span>';if(i<L.length){i++;setTimeout(t,L[i-1]=="\n"?260:30)}else{el.querySelector(".cur").remove();after()}})()}
-function letter(){burst();var f=CFG.finale;swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="secondMessage()">'+H(f.nextButton)+'</button></div>',function(){typeMessage(f.letter,function(){document.getElementById("r").style.opacity=1})})}
+function letter(){burst();var f=CFG.finale;swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="secondMessage()">'+H(f.yes)+'</button></div>',function(){typeMessage(f.letter,function(){document.getElementById("r").style.opacity=1})})}
 function secondMessage(){
   var f=CFG.finale;
   swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="end(\'yes\')">'+H(f.nextButton)+'</button></div>',function(){
