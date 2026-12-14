@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>A Few Questions</title>
-<meta name="claude:search" content="A romantic, playful quiz page in deep navy blue and pink with silhouettes of a boy and a girl sitting and talking in the background. Three parts of questions with a witty reaction to every answer, a back button, and a sweet typed letter at the end. The owner can edit all wording, including Hindi.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Hind:wght@300;400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--n1:#16225a;--n2:#0a1030;--n3:#050818;--pink:#ff6fa5;--pink2:#ff9ac1;--ink:#f6eaf2;--mute:#b4b8dc;--glass:rgba(255,255,255,.06);--line:rgba(255,111,165,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--n1:#16225a;--n2:#0a1030;--n3:#050818;--pink:#ff6fa5;--pink2:#ff9ac1;--ink:#f6eaf2;--mute:#b4b8dc;--glass:rgba(255,255,255,.06);--line:rgba(255,111,165,.35)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(110% 80% at 50% 0%,var(--n1),var(--n2) 60%,var(--n3));color:var(--ink);font-family:"Jost","Hind",system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+body{background:radial-gradient(110% 80% at 50% 0%,var(--n1),var(--n2) 60%,var(--n3));background-color:var(--n2);color:var(--ink);font-family:"Jost","Hind",system-ui,sans-serif;font-weight:300;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .sil{position:fixed;left:0;right:0;bottom:0;z-index:0;pointer-events:none;display:flex;justify-content:center}
 .sil svg{width:100%;max-width:720px;height:auto;max-height:36vh}
 .bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--pink2));box-shadow:0 0 12px var(--pink);transition:width .8s ease;z-index:3}
-main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:34px 22px 30vh}
+main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:calc(34px + env(safe-area-inset-top,0px)) 22px 30vh}
 .scene{width:100%;max-width:520px;text-align:center;animation:in .9s ease both}
 .scene.out{animation:out .5s ease both}
 @keyframes in{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -25,11 +24,11 @@ h1{font-family:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;font-w
 h2{font-family:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(26px,6.5vw,34px);line-height:1.3;margin:0 0 24px}
 p{font-size:16px;line-height:1.8;color:var(--mute);margin:0 0 14px}
 .rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:24px auto}
-.btn{display:block;width:100%;font:inherit;font-weight:400;letter-spacing:.04em;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:14px 22px;margin:10px 0;cursor:pointer;backdrop-filter:blur(8px);transition:.3s}
+.btn{display:block;width:100%;font:inherit;font-weight:400;letter-spacing:.04em;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:14px 22px;margin:10px 0;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:.3s}
 .btn:hover{border-color:var(--pink);background:rgba(255,111,165,.14);transform:translateY(-1px)}
 .btn.chosen{border-color:var(--pink);background:rgba(255,111,165,.2)}
 .btn.pri,.btn.ok{background:linear-gradient(135deg,var(--pink),#ff8fb8);color:#2a0a1a;border:0;font-weight:500;box-shadow:0 10px 30px rgba(255,111,165,.28)}
-.btn.back{background:none;border:0;width:auto;margin:16px auto 0;padding:6px 12px;font-size:14px;color:var(--mute);backdrop-filter:none}
+.btn.back{background:none;border:0;width:auto;margin:16px auto 0;padding:6px 12px;font-size:14px;color:var(--mute);-webkit-backdrop-filter:none;backdrop-filter:none}
 .hint{min-height:56px;font-family:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--pink2);margin:14px 0 4px}
 .seal{font-size:52px;margin:6px 0 20px;filter:drop-shadow(0 0 18px rgba(255,111,165,.7));cursor:pointer;animation:pl 2.4s ease-in-out infinite}
 @keyframes pl{50%{transform:scale(1.08)}}
@@ -38,7 +37,8 @@ p{font-size:16px;line-height:1.8;color:var(--mute);margin:0 0 14px}
 @keyframes bl{50%{opacity:0}}
 .small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:20px}
 .dv{letter-spacing:0!important;text-transform:none!important}
-#eb{position:fixed;right:14px;bottom:14px;z-index:5;font:inherit;font-size:14px;color:var(--ink);background:rgba(10,16,48,.85);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+#eb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;font:inherit;font-size:14px;color:var(--ink);background:rgba(10,16,48,.85);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+#eb[hidden]{display:none}
 #ed{position:fixed;inset:0;z-index:10;background:#070b24;overflow:auto;padding:20px 16px 60px;font-weight:400}
 #ed .in{max-width:640px;margin:auto}
 #ed h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-style:italic;margin:0 0 6px}
@@ -50,7 +50,7 @@ p{font-size:16px;line-height:1.8;color:var(--mute);margin:0 0 14px}
 #ed .mini{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;margin:6px 6px 0 0}
 #ed .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:sticky;bottom:0;background:#070b24;padding:12px 0}
 #ed .row .btn{margin:0;flex:1;min-width:130px}
-#msg{color:var(--pink2);font-size:14px;margin-top:8px}
+#msg{color:var(--pink2);font-size:14px;margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -71,29 +71,14 @@ p{font-size:16px;line-height:1.8;color:var(--mute);margin:0 0 14px}
 </div>
 <div class="bar" id="bar" style="width:0"></div>
 <main><div class="scene" id="s"></div></main>
-<script type="application/json" id="cfg">{"cover":{"eyebrow":"For you","title":"A Few\nQuestions","body":"Three small rounds. Some about me, some about us, and one about you.","begin":"Begin","small":""},"ui":{"of":"of","back":"← Back","next":"Next","cont":"Continue","last":"One last thing"},"sections":[{"tag":"Part I","title":"How well do you\nknow me?","sub":"A few easy ones, and a few you’ll have to guess. No pressure.","items":[{"q":"What’s my favourite food?","opts":[{"t":"Fish","r":"Easy one. Ye toh baat hui thi. Well done.","ok":true},{"t":"Biryani","r":"Nai yaar, Biryani is great, but It’s fish. Come on.","ok":false},{"t":"Pizza","r":"Pizza? Really? Aise kaise bhool gaye","ok":false},{"t":"Momos","r":"Chinese? Nai It’s fish.","ok":false}]},{"q":"What’s my ideal weekend?","opts":[{"t":" Cricket, Chill","r":"Ye sahi he. You remembered.","ok":true},{"t":"Netflix and sleeping till noon","r":"Netflix? Nai Nai.","ok":false},{"t":"Cafe","r":"Haan shayad tumhare aane k baad.","ok":false},{"t":"Street food","r":"Nai only good food.","ok":false}]},{"q":"My dream travel destination?","opts":[{"t":"New Zealand","r":"Amazing. Kaise guess kar liya?.","ok":true},{"t":"Singapore","r":"Yes, Par pehle New Zealand, but Singapore is second.","ok":false},{"t":"Dubai","r":"Nice pick, Par nai. Try New Zealand next time.","ok":false},{"t":"Japan","r":"Great taste, but no. But it’s New Zealand first.","ok":false}]}]},{"tag":"Part II","title":"Future us,\nhypothetically","sub":"Purely hypothetical. Please answer honestly and without fear HAHA.","items":[{"q":"WKon shuru karega unnecessary arguments?","opts":[{"t":"Nisha","r":"Matlab ladne k liye taiyar hi ho.","ok":false},{"t":"Saad","r":"Nai Nai ye jhooth he.","ok":false},{"t":"Both of us, for fun","r":"Bahut kalesh ka shauk hai?. Respect.","ok":false}]}, {"q":"Who will win an argument even when they’re wrong?","opts":[{"t":"Nisha","r":" Dangerous. Accepted. Theek hai.","ok":false},{"t":"Nisha","r":"Correct.","ok":false},{"t":"Whoever’s cuter","r":"Phir toh me haar gaya.","ok":false}]}]},{"tag":"Part III","title":"Now it’s\nyour turn","sub":"Ask me anything. Haan kuch bhi.","items":[{"q":"What kind of conversations never get boring for you?","opts":[{"t":"Gossips","r":"Sahi me?","ok":false},{"t":"Food and travel plans","r":"Perfect.","ok":false},{"t":"Memes and nonsense","r":"Acha?","ok":false},{"t":"Deep, honest talks","r":"Ye unexpected tha.","ok":false}]}]}],"finale":{
-  "eyebrow":"All done",
-  "title":"One last\nthing",
-  "tap":"Tap to open",
-  "letterEyebrow":"For you",
-  "letter":"I should be honest with you.\n\nI really enjoy talking to you more than I expected, if I’m being truthful. You’re easy to be around.\n\nI like you. That’s it.",
-  "yes":"Aww",
-  "nextMessage":"I don’t know what the future has planned, but I do know that getting to know you has been a lovely part of my present.",
-  "nextButton":"Thank you!"
-},
-"endings":{
-  "yes":{
-    "title":"Until we meet",
-    "body":"Thank you for reading all of this.",
-    "small":"See you soon! ❤️"
-  }
-  }
-}
-</script>
+<button id="eb" hidden>✎ Edit wording</button>
+
+<script type="application/json" id="cfg">{"cover":{"eyebrow":"For you","title":"A Few\nQuestions","body":"Three small rounds. Some about me, some about us, and one about you.","begin":"Begin","small":""},"ui":{"of":"of","back":"← Back","next":"Next","cont":"Continue","last":"One last thing"},"sections":[{"tag":"Part I","title":"How well do you\nknow me?","sub":"A few easy ones, and a few you’ll have to guess. No pressure.","items":[{"q":"What’s my favourite food?","opts":[{"t":"Fish","r":"Easy one. Ye toh baat hui thi. Well done.","ok":true},{"t":"Biryani","r":"Nai yaar, Biryani is great, but It’s fish. Come on.","ok":false},{"t":"Pizza","r":"Pizza? Really? Aise kaise bhool gaye","ok":false},{"t":"Momos","r":"Chinese? Nai It’s fish.","ok":false}]},{"q":"What’s my ideal weekend?","opts":[{"t":"Cricket, Chill","r":"Ye sahi he. You remembered.","ok":true},{"t":"Netflix and sleeping till noon","r":"Netflix? Nai Nai.","ok":false},{"t":"Cafe","r":"Haan shayad tumhare aane k baad.","ok":false},{"t":"Street food","r":"Nai only good food.","ok":false}]},{"q":"My dream travel destination?","opts":[{"t":"New Zealand","r":"Amazing. Kaise guess kar liya?.","ok":true},{"t":"Singapore","r":"Yes, Par pehle New Zealand, but Singapore is second.","ok":false},{"t":"Dubai","r":"Nice pick, Par nai. Try New Zealand next time.","ok":false},{"t":"Japan","r":"Great taste, but no. But it’s New Zealand first.","ok":false}]}]},{"tag":"Part II","title":"Future us,\nhypothetically","sub":"Purely hypothetical. Please answer honestly and without fear HAHA.","items":[{"q":"कौन शुरू करेगा unnecessary arguments?","opts":[{"t":"Nisha","r":"Matlab ladne k liye taiyar hi ho.","ok":false},{"t":"Saad","r":"Nai Nai ye jhooth he.","ok":false},{"t":"Both of us, for fun","r":"Bahut kalesh ka shauk hai?. Respect.","ok":false}]},{"q":"Who will win an argument even when they’re wrong?","opts":[{"t":"Nisha","r":"Dangerous. Accepted. Theek hai.","ok":false},{"t":"Nisha","r":"Correct.","ok":false},{"t":"Whoever’s cuter","r":"Phir toh me haar gaya.","ok":false}]}]},{"tag":"Part III","title":"Now it’s\nyour turn","sub":"Ask me anything. Haan kuch bhi.","items":[{"q":"What kind of conversations never get boring for you?","opts":[{"t":"Gossips","r":"Sahi me?","ok":false},{"t":"Food and travel plans","r":"Perfect.","ok":false},{"t":"Memes and nonsense","r":"Acha?","ok":false},{"t":"Deep, honest talks","r":"Ye unexpected tha.","ok":false}]}]}],"finale":{"eyebrow":"All done","title":"One last\nthing","tap":"Tap to open","letterEyebrow":"For you","letter":"I should be honest with you.\n\nI really enjoy talking to you more than I expected, if I’m being truthful. You’re easy to be around.\n\nI like you. That’s it.","yes":"Aww","nextMessage":"I don’t know what the future has planned, but I do know that getting to know you has been a lovely part of my present.","nextButton":"Thank you!"},"endings":{"yes":{"title":"Until we meet","body":"Thank you for reading all of this.","small":"See you soon! ❤️"}}}</script>
 
 <script>
 var CFG=JSON.parse(document.getElementById("cfg").textContent),Q=[],ans={},pos=0;
 var S=document.getElementById("s"),barEl=document.getElementById("bar");
+
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function H(t){return esc(t).replace(/\n/g,"<br>")}
 function build(){Q=[];CFG.sections.forEach(function(s,si){s.items.forEach(function(it,k){Q.push({s:si,it:it,first:k==0,n:k+1,m:s.items.length})})})}
@@ -109,30 +94,25 @@ function next(){if(pos>=Q.length-1)return seal();var n=Q[pos+1];if(n.first)sec(n
 function seal(){var f=CFG.finale;swap('<div class="eyebrow">'+H(f.eyebrow)+'</div><h1>'+H(f.title)+'</h1><div class="rule"></div><div class="seal" onclick="letter()">💌</div><div class="small">'+H(f.tap)+'</div>')}
 function typeMessage(L,after){var el=document.getElementById("l"),i=0;(function t(){el.innerHTML=esc(L.slice(0,i))+'<span class="cur"></span>';if(i<L.length){i++;setTimeout(t,L[i-1]=="\n"?260:30)}else{el.querySelector(".cur").remove();after()}})()}
 function letter(){burst();var f=CFG.finale;swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="secondMessage()">'+H(f.yes)+'</button></div>',function(){typeMessage(f.letter,function(){document.getElementById("r").style.opacity=1})})}
-function secondMessage(){
-  var f=CFG.finale;
-  swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="end(\'yes\')">'+H(f.nextButton)+'</button></div>',function(){
-    typeMessage(f.nextMessage,function(){
-      document.getElementById("r").style.opacity=1
-    })
-  })
-}
+function secondMessage(){var f=CFG.finale;swap('<div class="eyebrow">'+H(f.letterEyebrow)+'</div><div class="letter" id="l"></div><div id="r" style="opacity:0;transition:1.2s;margin-top:18px"><button class="btn pri" onclick="end(\'yes\')">'+H(f.nextButton)+'</button></div>',function(){typeMessage(f.nextMessage,function(){document.getElementById("r").style.opacity=1})})}
+function end(k){burst();var e=CFG.endings[k];swap('<div class="seal">✨</div><h1>'+H(e.title)+'</h1><div class="rule"></div><p>'+H(e.body)+'</p><div class="small">'+H(e.small)+'</div>')}
 
-function end(k){
-  burst();
-  var e=CFG.endings[k];
-  swap('<div class="seal">✨</div><h1>'+H(e.title)+'</h1><div class="rule"></div><p>'+H(e.body)+'</p><div class="small">'+H(e.small)+'</div>')
-}
-/* particles */
-var cv=document.getElementById("c"),x=cv.getContext("2d"),P=[],W,Hh;
-function rs(){W=cv.width=innerWidth*devicePixelRatio;Hh=cv.height=innerHeight*devicePixelRatio}rs();addEventListener("resize",rs);
-for(var i=0;i<60;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.00018+.00006,a:Math.random()*6.3});
-function burst(){for(var i=0;i<26;i++)P.push({x:.5,y:.5,r:Math.random()*2+1,v:Math.random()*.0012+.0004,a:-Math.PI*Math.random(),life:1})}
-function draw(){x.clearRect(0,0,W,Hh);for(var i=P.length-1;i>=0;i--){var p=P[i];p.a+=.004;p.y-=p.v;p.x+=Math.sin(p.a)*.0004;if(p.life!==undefined){p.life-=.012;if(p.life<=0){P.splice(i,1);continue}}if(p.y<-.02)p.y=1.02;var o=p.life!==undefined?p.life:.3+.25*Math.sin(p.a*2);x.beginPath();x.fillStyle="rgba(255,154,193,"+Math.max(o,0)+")";x.arc(p.x*W,p.y*Hh,p.r*devicePixelRatio,0,7);x.fill()}requestAnimationFrame(draw)}draw();
+/* ---- start the first page FIRST, so nothing else can block it ---- */
 build();cover();
-/* ---- owner-only editor ---- */
-var LB={cover:"Opening screen",ui:"Button labels",sections:"Parts",items:"Questions",opts:"Answer options",finale:"Final letter screen",endings:"Endings after the letter",yes:"Reply button / ending 1",slow:"Reply button / ending 2",tag:"Part label",title:"Title",sub:"Subtitle",q:"Question",t:"Option text",r:"Her reaction after she picks it",ok:"Right answer (pink highlight)",body:"Text",small:"Small line",begin:"Start button",eyebrow:"Small heading",letter:"Letter text",tap:"“Tap to open” text",letterEyebrow:"Letter heading",of:"Word for “of” (1 of 4)",back:"Back button",next:"Next button",cont:"Continue button",last:"Last-question button"};
-var WK,ed,artifactNS=null;
+
+/* ---- background particles (optional; the page works without them) ---- */
+var cv=document.getElementById("c"),x=null,P=[],W=0,Hh=0;
+try{x=cv.getContext&&cv.getContext("2d")}catch(e){x=null}
+function rs(){W=cv.width=innerWidth*devicePixelRatio;Hh=cv.height=innerHeight*devicePixelRatio}
+function burst(){if(!x)return;for(var i=0;i<26;i++)P.push({x:.5,y:.5,r:Math.random()*2+1,v:Math.random()*.0012+.0004,a:-Math.PI*Math.random(),life:1})}
+function draw(){x.clearRect(0,0,W,Hh);for(var i=P.length-1;i>=0;i--){var p=P[i];p.a+=.004;p.y-=p.v;p.x+=Math.sin(p.a)*.0004;if(p.life!==undefined){p.life-=.012;if(p.life<=0){P.splice(i,1);continue}}if(p.y<-.02)p.y=1.02;var o=p.life!==undefined?p.life:.3+.25*Math.sin(p.a*2);x.beginPath();x.fillStyle="rgba(255,154,193,"+Math.max(o,0)+")";x.arc(p.x*W,p.y*Hh,p.r*devicePixelRatio,0,7);x.fill()}requestAnimationFrame(draw)}
+if(x){try{rs();addEventListener("resize",rs);for(var i=0;i<60;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.00018+.00006,a:Math.random()*6.3});draw()}catch(e){x=null}}
+
+/* ---- owner-only editor ----
+   Open your page with  #edit  at the end of the link (example: yoursite.github.io/repo/#edit)
+   to see the "Edit wording" button. Visitors never see it. */
+var LB={cover:"Opening screen",ui:"Button labels",sections:"Parts",items:"Questions",opts:"Answer options",finale:"Final letter screen",endings:"Ending after the letter",yes:"Reply button / ending screen",tag:"Part label",title:"Title",sub:"Subtitle",q:"Question",t:"Option text",r:"Her reaction after she picks it",ok:"Right answer (pink highlight)",body:"Text",small:"Small line",begin:"Start button",eyebrow:"Small heading",letter:"Letter text",tap:"“Tap to open” text",letterEyebrow:"Letter heading",nextMessage:"Second message (after the first button)",nextButton:"Second message button",of:"Word for “of” (1 of 4)",back:"Back button",next:"Next button",cont:"Continue button",last:"Last-question button"};
+var WK,ed;
 function blank(v){if(typeof v=="string")return "";if(typeof v=="boolean")return false;if(Array.isArray(v))return v.map(blank);var o={};for(var k in v)o[k]=blank(v[k]);return o}
 function fld(par,key,host,lab){var v=par[key],lb=lab||LB[key]||key;
 if(typeof v=="string"){var l=document.createElement("label");l.textContent=lb;var t=document.createElement("textarea");t.value=v;t.rows=Math.min(8,Math.max(1,Math.ceil(v.length/48)+(v.split("\n").length-1)));t.oninput=function(){par[key]=t.value};host.appendChild(l);host.appendChild(t)}
@@ -140,13 +120,29 @@ else if(typeof v=="boolean"){var l2=document.createElement("label");var c=docume
 else if(Array.isArray(v)){var bx=document.createElement("div");bx.className="box";var h=document.createElement("label");h.textContent=lb;bx.appendChild(h);v.forEach(function(it,n){var ib=document.createElement("div");ib.className="box item";var hd=document.createElement("label");hd.textContent="#"+(n+1);ib.appendChild(hd);for(var k in it)fld(it,k,ib);var rm=document.createElement("button");rm.className="mini";rm.textContent="Remove this";rm.onclick=function(){v.splice(n,1);rebuild()};ib.appendChild(rm);bx.appendChild(ib)});var ad=document.createElement("button");ad.className="mini";ad.textContent="+ Add another";ad.onclick=function(){v.push(blank(v[v.length-1]||{}));rebuild()};bx.appendChild(ad);host.appendChild(bx)}
 else{var b2=document.createElement("div");b2.className="box";var h2=document.createElement("label");h2.textContent=lb;b2.appendChild(h2);for(var k2 in v)fld(v,k2,b2);host.appendChild(b2)}}
 function rebuild(){var f=ed.querySelector("#form"),sy=ed.scrollTop;f.innerHTML="";for(var k in WK)fld(WK,k,f);ed.scrollTop=sy}
-function openEd(){WK=JSON.parse(JSON.stringify(CFG));ed=document.createElement("div");ed.id="ed";ed.innerHTML='<div class="in"><h3>Edit wording</h3><div class="note">Change any text, in English or Hindi (Devanagari). Use Enter for a new line. “Preview” tries your changes on your own screen. “Save &amp; publish” updates the same link, so she sees the new version.</div><div id="form"></div><div id="msg"></div><div class="row"><button class="btn" id="cn">Cancel</button><button class="btn" id="pv">Preview</button><button class="btn pri" id="sv">Save &amp; publish</button></div></div>';document.body.appendChild(ed);rebuild();
+function openEd(){WK=JSON.parse(JSON.stringify(CFG));ed=document.createElement("div");ed.id="ed";ed.innerHTML='<div class="in"><h3>Edit wording</h3><div class="note">Change any text, in English or Hindi (Devanagari). Use Enter for a new line. “Preview” tries your changes on this screen. “Save file” downloads a new <b>index.html</b>. Upload that file to GitHub (replace the old one) and the live page updates.</div><div id="form"></div><div id="msg"></div><div class="row"><button class="btn" id="cn">Cancel</button><button class="btn" id="pv">Preview</button><button class="btn pri" id="sv">Save file</button></div></div>';document.body.appendChild(ed);rebuild();
 ed.querySelector("#cn").onclick=function(){ed.remove()};
 ed.querySelector("#pv").onclick=function(){CFG=JSON.parse(JSON.stringify(WK));ans={};build();prog();ed.remove();cover()};
 ed.querySelector("#sv").onclick=save}
-async function save(){var m=ed.querySelector("#msg");if(!artifactNS){m.textContent="Saving isn’t available here. Use Preview, or ask Claude to apply your changes.";return}
-m.textContent="Publishing…";try{CFG=JSON.parse(JSON.stringify(WK));var c=document.documentElement.cloneNode(true);c.querySelector("#s").innerHTML="";c.querySelector("#s").removeAttribute("style");c.querySelector("#bar").setAttribute("style","width:0");["ed","eb"].forEach(function(id){var n=c.querySelector("#"+id);if(n)n.remove()});c.querySelector("#cfg").textContent=JSON.stringify(CFG).replace(/</g,"\\u003c");await artifactNS.publish("<!DOCTYPE html>\n"+c.outerHTML)}catch(e){m.textContent="Couldn’t publish: "+(e&&e.message?e.message:"try again")}}
+function save(){var m=ed.querySelector("#msg");
+try{CFG=JSON.parse(JSON.stringify(WK));
+var c=document.documentElement.cloneNode(true);
+var sc=c.querySelector("#s");sc.innerHTML="";sc.removeAttribute("style");sc.removeAttribute("class");sc.setAttribute("class","scene");
+c.querySelector("#bar").setAttribute("style","width:0");
+var cn=c.querySelector("#c");cn.removeAttribute("width");cn.removeAttribute("height");
+var e1=c.querySelector("#ed");if(e1)e1.remove();
+var eb=c.querySelector("#eb");if(eb)eb.setAttribute("hidden","");
+c.querySelector("#cfg").textContent=JSON.stringify(CFG).replace(/</g,"\\u003c");
+var out="<!DOCTYPE html>\n"+c.outerHTML;
+var blob=new Blob([out],{type:"text/html"}),a=document.createElement("a");
+a.href=URL.createObjectURL(blob);a.download="index.html";document.body.appendChild(a);a.click();a.remove();
+m.textContent="Downloaded index.html. Upload it to GitHub (replace the old file) to publish your changes."}
+catch(e){m.textContent="Couldn’t save: "+(e&&e.message?e.message:"try again")}}
 
+(function(){var eb=document.getElementById("eb");
+if(location.hash==="#edit"){eb.hidden=false}
+eb.onclick=openEd;
+addEventListener("hashchange",function(){eb.hidden=(location.hash!=="#edit")})})();
 </script>
 </body>
 </html>
